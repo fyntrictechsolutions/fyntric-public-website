@@ -444,3 +444,21 @@
 .decoration-crm-green\/30 { text-decoration-color: rgba(22, 119, 255, 0.3) !important; }
 .shadow-crm-green\/20 { box-shadow: 0 4px 14px rgba(22, 119, 255, 0.2) !important; }
 .shadow-crm-green\/30 { box-shadow: 0 4px 20px rgba(22, 119, 255, 0.3) !important; }
+
+/*
+ * Product pages: each product page sets --product (main colour) and --product-deep (buttons)
+ * from the ERP. These derived shades keep text readable in both themes.
+ */
+.product-theme {
+  --product-text: var(--product-deep);
+  --product-soft: color-mix(in srgb, var(--product) 12%, transparent);
+  --product-line: color-mix(in srgb, var(--product) 35%, transparent);
+  --product-glow: color-mix(in srgb, var(--product) 22%, transparent);
+}
+
+[data-theme="dark"] .product-theme {
+  --product-text: color-mix(in srgb, var(--product) 62%, white);
+  --product-soft: color-mix(in srgb, var(--product) 18%, transparent);
+  --product-line: color-mix(in srgb, var(--product) 45%, transparent);
+  --product-glow: color-mix(in srgb, var(--product) 35%, transparent);
+}

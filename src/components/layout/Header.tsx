@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/layout/Logo";
+import { ProductsMenu, ProductsMobileList } from "@/components/layout/ProductsMenu";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -62,6 +63,19 @@ export function Header() {
             <ul className="flex items-center gap-1 rounded-full border border-line bg-tint p-1.5 backdrop-blur">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
+                const link = (
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative block rounded-full px-5 py-2 text-sm font-medium transition-colors",
+                      item.dropdown && "pr-9",
+                      active ? "text-foreground" : "text-muted hover:text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
                 return (
                   <li key={item.href} className="relative">
                     {active && (
@@ -71,16 +85,7 @@ export function Header() {
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "relative block rounded-full px-5 py-2 text-sm font-medium transition-colors",
-                        active ? "text-foreground" : "text-muted hover:text-foreground",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
+                    {item.dropdown === "products" ? <ProductsMenu trigger={link} /> : link}
                   </li>
                 );
               })}
@@ -119,7 +124,7 @@ export function Header() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-0 top-20 bottom-0 bg-background/95 backdrop-blur-2xl md:hidden"
           >
-            <Container className="flex h-full flex-col justify-between py-10">
+            <Container className="flex h-full flex-col justify-between gap-8 overflow-y-auto py-10">
               <ul className="space-y-2">
                 {mainNav.map((item, index) => (
                   <motion.li
@@ -137,6 +142,7 @@ export function Header() {
                     >
                       {item.label}
                     </Link>
+                    {item.dropdown === "products" && <ProductsMobileList />}
                   </motion.li>
                 ))}
               </ul>
