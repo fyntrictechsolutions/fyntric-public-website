@@ -39,11 +39,14 @@ export const contactConfig = {
 export type NavItem = {
   label: string;
   href: string;
+  /** Shows a hover menu under the item. "products" lists the software products. */
+  dropdown?: "products";
 };
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services/" },
+  { label: "Products", href: "/products/", dropdown: "products" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];

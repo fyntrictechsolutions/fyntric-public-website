@@ -4,6 +4,10 @@ on:
   push:
     branches: [RemoteMain]
   workflow_dispatch:
+  # Daily rebuild so the static HTML and SEO tags pick up product changes made in the ERP.
+  # (Visitors already see ERP changes straight away: pages refresh product data in the browser.)
+  schedule:
+    - cron: "30 21 * * *" # 03:00 IST
 
 permissions:
   contents: read
